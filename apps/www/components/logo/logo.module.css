@@ -1,0 +1,18 @@
+.logo {
+  cursor: default;
+  font-weight: 700;
+  display: inline-block;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.logo[data-click-disabled='false'] {
+  cursor: pointer;
+}
+
+.logoLeft {
+  letter-spacing: -1.2px;
+}
+.logoRight {
+  letter-spacing: -0.8px;
+}
