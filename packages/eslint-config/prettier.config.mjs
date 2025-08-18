@@ -1,3 +1,3 @@
-import prettierBaseConfig from '@application/prettier-config';
+import prettierBaseConfig from '@myapp/prettier-config';
 
 export default prettierBaseConfig;

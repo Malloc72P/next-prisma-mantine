@@ -7,6 +7,7 @@ import {
   Box,
   Button,
   Container,
+  Flex,
   Group,
   Paper,
   PasswordInput,
@@ -41,6 +42,7 @@ export function LoginForm() {
 
   const onSubmit = async (e: FormEvent) => {
     try {
+      e.preventDefault();
       setLoading(true);
 
       const { email, password } = form.getValues();
@@ -81,9 +83,9 @@ export function LoginForm() {
 
   return (
     <Container size={420} my={40}>
-      <Box ta={'center'}>
-        <Logo ta={'center'} size={'34px'} clickDisabled />
-      </Box>
+      <Flex justify={'center'}>
+        <Logo ta={'center'} clickDisabled mx={'auto'} />
+      </Flex>
 
       <Text c="dimmed" size="sm" ta="center" mt={16}>
         아직 계정이 없으신가요?{' '}

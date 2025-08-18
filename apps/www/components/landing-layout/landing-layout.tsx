@@ -8,22 +8,26 @@ import { PropsWithChildren } from 'react';
 export interface LandingLayoutProps extends PropsWithChildren {}
 
 import { createContext } from 'react';
+import { LandingHeader } from './landing-header';
+import { LandingFooter } from './landing-footer';
 
 export const navbarContext = createContext<NavbarProps | null>(null);
 
-export default function LandingLayout({ children }: LandingLayoutProps) {
+export function LandingLayout({ children }: LandingLayoutProps) {
   const opened = useNavbarStore((s) => s.opened);
   const toggle = useNavbarStore((s) => s.toggle);
 
   return (
-    <AppShell
-      navbar={{ width: 300, breakpoint: 'sm', collapsed: { desktop: !opened, mobile: !opened } }}
-    >
-      <AppShell.Navbar>
-        <Box>Header</Box>
-      </AppShell.Navbar>
+    <AppShell header={{ height: 60 }}>
+      <AppShell.Header>
+        <LandingHeader />
+      </AppShell.Header>
 
       <AppShell.Main>{children}</AppShell.Main>
+
+      <AppShell.Section>
+        <LandingFooter />
+      </AppShell.Section>
     </AppShell>
   );
 }

@@ -1,8 +1,9 @@
+'use client';
+
 import { useNavigator } from '@hooks/use-navigator';
 import { notifySuccess } from '@hooks/use-notification';
-import { sleep } from '@libs/debug';
 import { useGlobalLoadingStore } from '@libs/store/global-loading-store';
-import { IconHome, IconLogout, IconSettings } from '@tabler/icons-react';
+import { IconLogout, IconSettings } from '@tabler/icons-react';
 import { signOut } from 'next-auth/react';
 import { useMemo, useState } from 'react';
 

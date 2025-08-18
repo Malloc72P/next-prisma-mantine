@@ -2,12 +2,9 @@
 
 import { PageLinkMap } from '@libs/link-map';
 import { useRouter } from 'next-nprogress-bar';
-import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
 
 export const useNavigator = () => {
   const router = useRouter();
-  const pathname = usePathname();
 
   return {
     moveTo: {
@@ -15,11 +12,16 @@ export const useNavigator = () => {
         login: () => router.push(PageLinkMap.auth.login()),
         signup: () => router.push(PageLinkMap.auth.signup()),
       },
-      main: {},
+      main: {
+        home: () => router.push(PageLinkMap.main.home()),
+      },
       public: {
         landing: () => router.push(PageLinkMap.public.landing()),
       },
-      external: {},
+      externalLink: {
+        malloc72pGithub: () => window.open(PageLinkMap.externalLink.malloc72pGithub(), '_blank'),
+        repository: () => window.open(PageLinkMap.externalLink.repository(), '_blank'),
+      },
     },
   };
 };

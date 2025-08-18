@@ -1,8 +1,5 @@
 .logo {
-  cursor: default;
-  font-weight: 700;
-  display: inline-block;
-  position: relative;
+  user-select: none;
   transition: all 0.3s ease-in-out;
 }
 
@@ -10,9 +7,23 @@
   cursor: pointer;
 }
 
-.logoLeft {
-  letter-spacing: -1.2px;
+.logoIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: var(--mantine-color-blue-5);
 }
-.logoRight {
-  letter-spacing: -0.8px;
+
+.logoText {
+  cursor: default;
+}
+
+.logoTop {
+  letter-spacing: 0.3em;
+  transform: translateY(1.5px);
+}
+
+.logoBottom {
+  /* letter-spacing: 0.2em; */
+  transform: translateY(-4px);
 }

@@ -12,6 +12,7 @@ import {
   Box,
   Button,
   Container,
+  Flex,
   Paper,
   PasswordInput,
   Text,
@@ -88,9 +89,9 @@ export function SignupForm() {
 
   return (
     <Container size={420} my={40}>
-      <Box ta={'center'}>
-        <Logo ta={'center'} size={'34px'} clickDisabled />
-      </Box>
+      <Flex justify={'center'}>
+        <Logo ta={'center'} clickDisabled />
+      </Flex>
 
       <Text c="dimmed" size="sm" ta="center" mt={16}>
         서비스 이용에 필요한 프로필 정보를 입력해주세요. <br />

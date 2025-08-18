@@ -30,7 +30,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'MyApplication',
+  title: 'MyApp',
   description: 'Next.js, PrismaORM, Mantine을 사용하는 웹 애플리케이션 입니다..',
 };
 

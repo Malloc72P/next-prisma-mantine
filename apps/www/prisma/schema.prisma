@@ -25,8 +25,9 @@ model User {
     // 패스워드 로그인에 대한 정보. 해당 정보가 없다면 비밀번호 로그인 불가
     credentials UserCredentials?
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    datasets  Dataset[]
 }
 
 model Account {
@@ -78,6 +79,29 @@ model UserCredentials {
     userId String @unique @db.ObjectId
     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+// =================================================================================
+// 데이터셋 스키마
+// - 작업은 데이터셋 단위로 진행된다.
+// - 데이터셋은 하나의 시리즈로 구성된다.
+// =================================================================================
+model Dataset {
+    id String @id @default(auto()) @map("_id") @db.ObjectId
+
+    // 데이터셋 이름
+    title String @default("새로운 데이터셋")
+
+    // 데이터셋 설명
+    description String @default("")
+
+    // 데이터셋 소유자
+    ownerId String @db.ObjectId
+    owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+    // 메시지 생성,수정 시간
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }

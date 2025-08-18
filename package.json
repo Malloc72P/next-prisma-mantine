@@ -1,5 +1,5 @@
 {
-  "name": "application-actual",
+  "name": "myapp-actual",
   "private": true,
   "scripts": {
     "build": "turbo build",

@@ -1,5 +1,5 @@
 export const CommonConstants = {
-  appName: 'MyApplication',
+  appName: 'MyApp',
   globalLoadingDelay: 500,
   zIndex: {
     globalLoading: 11000,
@@ -8,7 +8,6 @@ export const CommonConstants = {
     mainNavbar: 3000,
     mainNavbarDropdown: 4000,
     notification: 5000,
-    dataGridScrollbar: 1000,
     modal: 9999,
     dropdown: 12000,
     tooltip: 10000,

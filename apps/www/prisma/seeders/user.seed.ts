@@ -5,10 +5,10 @@ export async function seedUsers(prisma: PrismaClient) {
   await prisma.user.deleteMany();
 
   const user = await prisma.user.upsert({
-    where: { email: 'test@application.com' },
+    where: { email: 'test@myapp.com' },
     update: {},
     create: {
-      email: 'test@application.com',
+      email: 'test@myapp.com',
       name: 'test',
       emailVerified: null,
       credentials: {

@@ -1,10 +1,12 @@
 import { PrismaClient } from '@prisma/client';
 import { seedUsers } from './seeders/user.seed';
+import { seedDataset } from './seeders/dataset.seed';
 
 const prisma = new PrismaClient();
 
 async function main() {
   const user = await seedUsers(prisma);
+  await seedDataset(prisma, user);
 }
 
 main()

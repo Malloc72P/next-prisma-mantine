@@ -21,6 +21,10 @@ export const authorize: AuthorizeFn = async (credentials, req) => {
     // 사용자 로그인 검사
     const loginUser = await verifyPasswordLoginAction({ email, password });
 
+    if (!loginUser) {
+      throw new LoginError('로그인에 실패하였습니다. 이메일 또는 패스워드를 다시 확인해주세요');
+    }
+
     // 리턴한 객체는 JWT의 user 속성에 저장된다.
     return {
       id: loginUser.id,

@@ -13,7 +13,6 @@ const ServerSideEnvSchema = z
     PEPPER: stringValidator('PEPPER'),
     DATABASE_URL: stringValidator('DATABASE_URL'),
     NODE_ENV: stringValidator('NODE_ENV'),
-    GRAY_PARROT_ENDPOINT: stringValidator('GRAY_PARROT_ENDPOINT'),
   })
   .transform((original) => ({
     nextauthUrl: original.NEXTAUTH_URL,
@@ -21,7 +20,6 @@ const ServerSideEnvSchema = z
     pepper: original.PEPPER,
     databaseUrl: original.DATABASE_URL,
     nodeEnv: original.NODE_ENV,
-    grayParrotEndpoint: original.GRAY_PARROT_ENDPOINT,
   }));
 
 type ServerSideEnv = z.infer<typeof ServerSideEnvSchema>;
